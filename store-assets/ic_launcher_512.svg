@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 108 108">
+  <!-- Background -->
+  <path fill="#0D6E6E" d="M0,0h108v108h-108z"/>
+  <path fill="#094F4F" fill-opacity="0.45" d="M0,78 C32,96 76,96 108,78 L108,108 L0,108 Z"/>
+  <path fill="#4DB6AC" fill-opacity="0.25" d="M108,0 L108,50 C70,30 38,30 0,50 L0,0 Z"/>
+  <!-- Foreground -->
+  <path fill="#FFFFFF" d="M54,26 C44,26 36,32 36,42 L36,54 C36,64 44,74 54,82 C64,74 72,64 72,54 L72,42 C72,32 64,26 54,26 Z"/>
+  <path fill="#B2DFDB" d="M54,32 C47,32 42,36 42,43 L42,53 C42,60 47,67 54,73 C61,67 66,60 66,53 L66,43 C66,36 61,32 54,32 Z"/>
+  <path fill="#0D6E6E" d="M54,48 C49.6,48 46,51.6 46,56 L46,66 L62,66 L62,56 C62,51.6 58.4,48 54,48 Z"/>
+  <path fill="none" stroke="#0D6E6E" stroke-width="3.5" stroke-linecap="round" d="M48,56 L48,53 C48,48.5 50.7,45 54,45 C57.3,45 60,48.5 60,53 L60,56"/>
+  <circle fill="#FFFFFF" cx="54" cy="58" r="2"/>
+  <path fill="#FFFFFF" d="M53,60 L55,60 L55,63 L53,63 Z"/>
+</svg>

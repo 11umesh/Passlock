@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.Inbox
@@ -38,6 +39,7 @@ fun HomeScreen(
     viewModel: HomeViewModel,
     onAddEntry: () -> Unit,
     onEntryClick: (Long) -> Unit,
+    onPrivacyClick: () -> Unit = {},
     onLock: () -> Unit = {},
 ) {
   val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
@@ -54,6 +56,13 @@ fun HomeScreen(
               )
             },
             actions = {
+              IconButton(onClick = onPrivacyClick) {
+                Icon(
+                    imageVector = Icons.Default.Info,
+                    contentDescription = "Privacy policy",
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+              }
               IconButton(onClick = onLock) {
                 Icon(
                     imageVector = Icons.Default.Lock,
