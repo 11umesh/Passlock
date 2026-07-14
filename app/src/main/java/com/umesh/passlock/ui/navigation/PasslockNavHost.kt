@@ -17,6 +17,7 @@ import com.umesh.passlock.ui.home.HomeScreen
 import com.umesh.passlock.ui.home.HomeViewModel
 import com.umesh.passlock.ui.lock.LockScreen
 import com.umesh.passlock.ui.lock.LockViewModel
+import com.umesh.passlock.ui.privacy.PrivacyScreen
 
 @Composable
 fun PasslockNavHost(navController: NavHostController) {
@@ -42,6 +43,7 @@ fun PasslockNavHost(navController: NavHostController) {
           viewModel = viewModel,
           onAddEntry = { navController.navigate(NavRoutes.ENTRY_ADD) },
           onEntryClick = { id -> navController.navigate(NavRoutes.entryDetail(id)) },
+          onPrivacyClick = { navController.navigate(NavRoutes.PRIVACY) },
           onLock = {
             app.passwordRepository.lock()
             navController.navigate(NavRoutes.LOCK) {
@@ -49,6 +51,10 @@ fun PasslockNavHost(navController: NavHostController) {
             }
           },
       )
+    }
+
+    composable(NavRoutes.PRIVACY) {
+      PrivacyScreen(onBack = { navController.popBackStack() })
     }
 
     composable(NavRoutes.ENTRY_ADD) {
