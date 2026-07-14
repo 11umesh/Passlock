@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Passlock Icon Export</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      font-family: system-ui, sans-serif;
+      background: #f4f7f8;
+      color: #1a2229;
+    }
+    .icon-wrap {
+      width: 512px;
+      height: 512px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    }
+    svg { display: block; width: 512px; height: 512px; }
+    p { max-width: 520px; text-align: center; line-height: 1.5; }
+    code { background: #e8f0f0; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="icon-wrap" id="icon">
+    <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 108 108">
+      <path fill="#0D6E6E" d="M0,0h108v108h-108z"/>
+      <path fill="#094F4F" fill-opacity="0.45" d="M0,78 C32,96 76,96 108,78 L108,108 L0,108 Z"/>
+      <path fill="#4DB6AC" fill-opacity="0.25" d="M108,0 L108,50 C70,30 38,30 0,50 L0,0 Z"/>
+      <path fill="#FFFFFF" d="M54,26 C44,26 36,32 36,42 L36,54 C36,64 44,74 54,82 C64,74 72,64 72,54 L72,42 C72,32 64,26 54,26 Z"/>
+      <path fill="#B2DFDB" d="M54,32 C47,32 42,36 42,43 L42,53 C42,60 47,67 54,73 C61,67 66,60 66,53 L66,43 C66,36 61,32 54,32 Z"/>
+      <path fill="#0D6E6E" d="M54,48 C49.6,48 46,51.6 46,56 L46,66 L62,66 L62,56 C62,51.6 58.4,48 54,48 Z"/>
+      <path fill="none" stroke="#0D6E6E" stroke-width="3.5" stroke-linecap="round" d="M48,56 L48,53 C48,48.5 50.7,45 54,45 C57.3,45 60,48.5 60,53 L60,56"/>
+      <circle fill="#FFFFFF" cx="54" cy="58" r="2"/>
+      <path fill="#FFFFFF" d="M53,60 L55,60 L55,63 L53,63 Z"/>
+    </svg>
+  </div>
+  <p>
+    <strong>Save as PNG:</strong> Right-click the icon above → <code>Save image as...</code><br>
+  Or click <a id="download" href="#" download="ic_launcher_512.png">Download PNG</a>
+  </p>
+  <script>
+    const svg = document.querySelector('svg');
+    const serializer = new XMLSerializer();
+    const svgString = serializer.serializeToString(svg);
+    const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, 512, 512);
+      const pngUrl = canvas.toDataURL('image/png');
+      document.getElementById('download').href = pngUrl;
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  </script>
+</body>
+</html>
